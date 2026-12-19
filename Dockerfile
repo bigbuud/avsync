@@ -47,7 +47,7 @@ RUN /opt/venv/bin/python -m py_compile /opt/avsync/AVSync.py /opt/avsync/AVSync_
  && /opt/venv/bin/python -c "import cv2, numpy, scipy, tqdm, PIL, imagehash, tkinter; print('python deps OK, opencv', cv2.__version__)" \
  && ffmpeg -hide_banner -buildconf | grep -q -- '--enable-libsoxr' \
  && ffprobe -version | head -1 \
- && mkvmerge --version
+ && LANG=C.UTF-8 mkvmerge --version
 
 # Web GUI (HTTP). VNC on 5900 is available too but not needed.
 EXPOSE 5800

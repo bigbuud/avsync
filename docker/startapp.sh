@@ -4,6 +4,11 @@
 export PYTHONUNBUFFERED=1
 export PYTHONUTF8=1
 
+# The base image defaults to LANG=en_US.UTF-8, a locale that is not generated
+# here. mkvmerge (C++) aborts on an unknown locale, so use the built-in one.
+export LANG=C.UTF-8
+unset LC_ALL LANGUAGE
+
 # Keep big temporary files (WAV intermediates, frame caches) on the /work
 # volume when it is mounted, instead of in the container's writable layer.
 if [ -d /work ] && [ -w /work ]; then
