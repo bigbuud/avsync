@@ -37,6 +37,17 @@ De GUI start met een modern thema ([sv-ttk](https://github.com/rdbende/Sun-Valle
 Rechtsboven staat een **Dark mode**-schakelaar. Standaard donker kiezen kan met `AVSYNC_THEME: light` of `dark` in de compose (de schakelaar zelf wordt niet onthouden).
 De originele `AVSync_GUI.py` blijft ongewijzigd; `docker/launch_gui.py` zet het thema eromheen. Lukt dat niet, dan start de gewone GUI.
 
+### Voortgang
+
+Onder de knoppen staan twee balken en een regel met wat er gebeurt:
+
+- **Bovenste balk (totaal)**: een schatting op basis van de fase (Image pairing, Uniform sampling, Audio sync, Subtitles, Muxing). Daarom staat er een `~` bij het percentage; fases duren niet altijd even lang. In batchmodus telt de aflevering (`Episode 2/6`) mee.
+- **Onderste balk (huidige stap)**: de echte voortgang van AVSync, met `450/1000`, verstreken tijd en **resterende tijd**.
+- **Log**: voortgangsregels worden ter plekke bijgewerkt in plaats van honderden regels te vullen.
+
+Vóór de eerste fase (beelden uitlezen) beweegt de balk heen en weer, want daar geeft AVSync zelf geen voortgang. Na afloop staat er `Done` (100%) of `Stopped or failed (exit code N)`.
+De logica staat in `docker/progress_ui.py` en leest alleen de uitvoer van de engine, de upstream-code blijft ongewijzigd.
+
 Past de GUI niet in je browservenster of is hij te klein? Pas `DISPLAY_WIDTH` en `DISPLAY_HEIGHT` aan (nu 1280x760) en herstart de container.
 
 ## Gebruik

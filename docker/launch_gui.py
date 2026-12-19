@@ -115,6 +115,13 @@ def modernize(root):
                                  variable=var, command=toggle)
         switch.place(relx=1.0, y=2, x=-8, anchor="ne")
 
+    # Real progress: overall + current-step bars, and tqdm lines update in place.
+    try:
+        import progress_ui
+        progress_ui.install(root, getattr(root, "_avsync_bold_font", None))
+    except Exception as exc:
+        print(f"[launch_gui] progress display skipped: {exc}", file=sys.stderr)
+
     # Give the options tabs more room than the log (the log can scroll, the
     # option forms are the part people actually work in).
     paned = next((w for w in _walk(root) if isinstance(w, ttk.Panedwindow)), None)

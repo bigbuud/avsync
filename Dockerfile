@@ -34,7 +34,7 @@ RUN python3 -m venv /opt/venv \
 # Application code
 COPY AVSync.py AVSync_GUI.py AVSync_batch.py /opt/avsync/
 # launch_gui.py starts the unmodified upstream GUI with a modern theme (sv-ttk)
-COPY docker/launch_gui.py /opt/avsync/launch_gui.py
+COPY docker/launch_gui.py docker/progress_ui.py /opt/avsync/
 COPY docker/startapp.sh /startapp.sh
 
 # - The GUI stores its settings next to AVSync_GUI.py; point that file at /config
@@ -46,7 +46,7 @@ RUN chmod +x /startapp.sh \
  && set-cont-env APP_NAME "AVSync"
 
 # Build-time sanity checks: fail the build instead of failing on the NAS.
-RUN /opt/venv/bin/python -m py_compile /opt/avsync/AVSync.py /opt/avsync/AVSync_GUI.py /opt/avsync/AVSync_batch.py /opt/avsync/launch_gui.py \
+RUN /opt/venv/bin/python -m py_compile /opt/avsync/AVSync.py /opt/avsync/AVSync_GUI.py /opt/avsync/AVSync_batch.py /opt/avsync/launch_gui.py /opt/avsync/progress_ui.py \
  && /opt/venv/bin/python -c "import cv2, numpy, scipy, tqdm, PIL, imagehash, tkinter, sv_ttk; print('python deps OK, opencv', cv2.__version__)" \
  && fc-list | grep -qi 'Inter' \
  && ffmpeg -hide_banner -buildconf | grep -q -- '--enable-libsoxr' \
