@@ -1,0 +1,19 @@
+services:
+  avsync:
+    image: ghcr.io/bigbuud/avsync:latest
+    # Build locally instead of pulling from ghcr.io:
+    # build: .
+    container_name: avsync
+    restart: unless-stopped
+    ports:
+      - "5800:5800"            # web GUI: http://<nas-ip>:5800
+    environment:
+      USER_ID: "1026"          # owner of your media files on the NAS (id -u <user>)
+      GROUP_ID: "100"          # (id -g <user>)
+      TZ: Europe/Brussels
+      DISPLAY_WIDTH: "1600"
+      DISPLAY_HEIGHT: "950"
+    volumes:
+      - /volume1/docker/avsync/config:/config                 # GUI settings
+      - /volume1/Kelly_Roel_NAS/Video:/storage                # media in + synced output (read/write)
+      - /volume1/docker/avsync/tmp:/work                      # scratch space for big temp files

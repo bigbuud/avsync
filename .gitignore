@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+avsync_gui_settings.json
+.avsync_cache/
