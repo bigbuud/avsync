@@ -15,5 +15,5 @@ services:
       DISPLAY_HEIGHT: "950"
     volumes:
       - /volume1/docker/avsync/config:/config                 # GUI settings
-      - /volume1/Kelly_Roel_NAS/Video:/storage                # media in + synced output (read/write)
+      - /volume1/nas/video:/storage                # media in + synced output (read/write)
       - /volume1/docker/avsync/tmp:/work                      # scratch space for big temp files
