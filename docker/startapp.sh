@@ -18,4 +18,4 @@ fi
 # Tk file dialogs open in the working directory: start in the media folder.
 cd /storage 2>/dev/null || cd /config
 
-exec /opt/venv/bin/python /opt/avsync/AVSync_GUI.py
+exec /opt/venv/bin/python /opt/avsync/launch_gui.py

@@ -31,6 +31,14 @@ GitHub Actions bouwt bij elke push naar `main` automatisch de image `ghcr.io/big
 Op de NAS zie je ze via SSH met `id <gebruiker>`. In de compose staan 1026 en 100.
 Ook `/volume1/docker/avsync/config` en `.../tmp` moeten voor die gebruiker schrijfbaar zijn.
 
+## Uiterlijk
+
+De GUI start met een modern thema ([sv-ttk](https://github.com/rdbende/Sun-Valley-ttk-theme)) en het lettertype Inter.
+Rechtsboven staat een **Dark mode**-schakelaar. Standaard donker kiezen kan met `AVSYNC_THEME: light` of `dark` in de compose (de schakelaar zelf wordt niet onthouden).
+De originele `AVSync_GUI.py` blijft ongewijzigd; `docker/launch_gui.py` zet het thema eromheen. Lukt dat niet, dan start de gewone GUI.
+
+Past de GUI niet in je browservenster of is hij te klein? Pas `DISPLAY_WIDTH` en `DISPLAY_HEIGHT` aan (nu 1280x760) en herstart de container.
+
 ## Gebruik
 
 - Tabblad **Quick Start**: referentievideo, buitenlandse video en uitvoerbestand kiezen (bladeren start in `/storage`), taalcode invullen (bv. `hin`, `jpn`), **Run Sync**.

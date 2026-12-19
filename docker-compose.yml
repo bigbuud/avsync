@@ -11,8 +11,9 @@ services:
       USER_ID: "1026"          # owner of your media files on the NAS (id -u <user>)
       GROUP_ID: "100"          # (id -g <user>)
       TZ: Europe/Brussels
-      DISPLAY_WIDTH: "1600"
-      DISPLAY_HEIGHT: "950"
+      DISPLAY_WIDTH: "1280"    # virtual screen; keep it smaller than your browser window
+      DISPLAY_HEIGHT: "760"
+      # AVSYNC_THEME: "light"  # default is dark; can also be toggled in the GUI
     volumes:
       - /volume1/docker/avsync/config:/config                 # GUI settings
       - /volume1/nas/video:/storage                # media in + synced output (read/write)

@@ -18,8 +18,9 @@ LABEL org.opencontainers.image.title="AVSync (web GUI)" \
 #  - python3-tk        : Tkinter, used by AVSync_GUI.py
 #  - ffmpeg            : engine dependency (must be built with libsoxr, checked below)
 #  - mkvtoolnix        : mkvmerge, optional but preferred for MKV output
-#  - fonts-dejavu-core : Tk needs at least one font to render text
-RUN add-pkg python3 python3-venv python3-tk ffmpeg mkvtoolnix fonts-dejavu-core
+#  - fonts-dejavu-core : fallback font for Tk
+#  - fonts-inter       : modern UI font used by the themed launcher
+RUN add-pkg python3 python3-venv python3-tk ffmpeg mkvtoolnix fonts-dejavu-core fonts-inter
 
 # Python environment. opencv-python is swapped for the headless build: the
 # engine never opens OpenCV windows, so no libGL/X11 libraries are needed.
@@ -27,11 +28,13 @@ COPY requirements.txt /tmp/requirements.txt
 RUN python3 -m venv /opt/venv \
  && sed -E 's/^opencv-python([<>=!~].*)?$/opencv-python-headless\1/' /tmp/requirements.txt > /tmp/requirements.docker.txt \
  && grep -q '^opencv-python-headless' /tmp/requirements.docker.txt \
- && /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.docker.txt \
+ && /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.docker.txt sv-ttk \
  && rm -f /tmp/requirements.txt /tmp/requirements.docker.txt
 
 # Application code
 COPY AVSync.py AVSync_GUI.py AVSync_batch.py /opt/avsync/
+# launch_gui.py starts the unmodified upstream GUI with a modern theme (sv-ttk)
+COPY docker/launch_gui.py /opt/avsync/launch_gui.py
 COPY docker/startapp.sh /startapp.sh
 
 # - The GUI stores its settings next to AVSync_GUI.py; point that file at /config
@@ -43,8 +46,9 @@ RUN chmod +x /startapp.sh \
  && set-cont-env APP_NAME "AVSync"
 
 # Build-time sanity checks: fail the build instead of failing on the NAS.
-RUN /opt/venv/bin/python -m py_compile /opt/avsync/AVSync.py /opt/avsync/AVSync_GUI.py /opt/avsync/AVSync_batch.py \
- && /opt/venv/bin/python -c "import cv2, numpy, scipy, tqdm, PIL, imagehash, tkinter; print('python deps OK, opencv', cv2.__version__)" \
+RUN /opt/venv/bin/python -m py_compile /opt/avsync/AVSync.py /opt/avsync/AVSync_GUI.py /opt/avsync/AVSync_batch.py /opt/avsync/launch_gui.py \
+ && /opt/venv/bin/python -c "import cv2, numpy, scipy, tqdm, PIL, imagehash, tkinter, sv_ttk; print('python deps OK, opencv', cv2.__version__)" \
+ && fc-list | grep -qi 'Inter' \
  && ffmpeg -hide_banner -buildconf | grep -q -- '--enable-libsoxr' \
  && ffprobe -version | head -1 \
  && LANG=C.UTF-8 mkvmerge --version
